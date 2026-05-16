@@ -43,7 +43,6 @@ from src.utils.validation import validate_iterations, validate_probabilities, va
 OUTPUT_DIR = Path("outputs")
 DATA_DIR = OUTPUT_DIR / "data"
 CHARTS_DIR = OUTPUT_DIR / "charts"
-SLIDES_DIR = OUTPUT_DIR / "slides"
 
 
 @dataclass
@@ -54,7 +53,6 @@ class SimulationResult:
     interpretation: str
     configurations: dict[str, ConfigurationModel]
     chart_paths: dict[str, Path]
-    presentation_path: Path
 
 
 def _config_salt(configuration_name: str) -> int:
@@ -163,7 +161,6 @@ def run_simulation(
         interpretation=interpretation,
         configurations=configs,
         chart_paths={},
-        presentation_path=SLIDES_DIR / "index.html",
     )
 
 
@@ -174,10 +171,8 @@ def export_results(
 ) -> SimulationResult:
     data_dir = output_dir / "data"
     charts_dir = output_dir / "charts"
-    slides_dir = output_dir / "slides"
     data_dir.mkdir(parents=True, exist_ok=True)
     charts_dir.mkdir(parents=True, exist_ok=True)
-    slides_dir.mkdir(parents=True, exist_ok=True)
 
     iterations_path = data_dir / "simulation_iterations.csv"
     summary_path = data_dir / "simulation_summary.csv"
@@ -222,11 +217,7 @@ def export_results(
         "comparison": save_chart_html(chart_comparison(result.summary_df), charts_dir / "comparison.html"),
     }
 
-    from src.slides_generator import generate_slides_html
-
-    presentation_path = generate_slides_html(result, settings, slides_dir / "index.html", chart_paths)
     result.chart_paths = chart_paths
-    result.presentation_path = presentation_path
     return result
 
 
@@ -275,7 +266,6 @@ def main(argv: Iterable[str] | None = None) -> int:
     settings = build_settings_from_cli(args)
     result = export_results(run_simulation(settings), settings)
     print(result.summary_df.to_string(index=False))
-    print(f"\nPresentacion generada en: {result.presentation_path}")
     return 0
 
 

@@ -54,8 +54,7 @@ La interfaz incluye:
 - edición del modelo;
 - resultados generales;
 - tabla de iteraciones;
-- análisis interpretativo;
-- presentación tipo slides.
+- análisis interpretativo.
 
 ## Cómo correr la simulación por CLI
 
@@ -81,16 +80,6 @@ También se pueden ajustar:
 pytest
 ```
 
-## Cómo generar slides
-
-Las slides se generan automáticamente al ejecutar una simulación. El archivo principal queda en:
-
-```text
-outputs/slides/index.html
-```
-
-Se puede abrir directamente en el navegador sin Streamlit.
-
 ## Exportaciones
 
 Al ejecutar una simulación se generan:
@@ -99,7 +88,6 @@ Al ejecutar una simulación se generan:
 - `outputs/data/simulation_summary.csv`
 - `outputs/data/model_parameters.json`
 - `outputs/charts/*.html`
-- `outputs/slides/index.html`
 
 ## Uso de Tridente-64
 
@@ -139,7 +127,6 @@ simulation-auth-policies/
 │   ├── models.py
 │   ├── analysis.py
 │   ├── charts.py
-│   ├── slides_generator.py
 │   ├── random_generators/
 │   │   ├── __init__.py
 │   │   ├── adapter.py

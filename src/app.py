@@ -5,7 +5,6 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-import streamlit.components.v1 as components
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
@@ -203,14 +202,6 @@ def _render_model_section(base_matrix_df: pd.DataFrame, settings: SimulationSett
     st.latex(r"U = -(peso_A \cdot A + peso_B \cdot B + peso_{Costo} \cdot Costo + peso_{Ux} \cdot Ux)")
 
 
-def _render_presentation(path: Path) -> None:
-    if path.exists():
-        html = path.read_text(encoding="utf-8")
-        components.html(html, height=900, scrolling=True)
-    else:
-        st.info("Genera una simulacion para crear la presentacion.")
-
-
 def main() -> None:
     st.title("Simulacion de politicas de autenticacion")
     st.subheader("Parte 3 - Simulacion con generador Tridente-64")
@@ -243,8 +234,6 @@ def main() -> None:
 
     run_clicked = st.button("Ejecutar simulacion", type="primary")
     export_clicked = st.button("Exportar resultados")
-    presentation_clicked = st.button("Generar presentacion")
-
     if run_clicked:
         try:
             result = run_simulation(settings, configurations)
@@ -266,13 +255,9 @@ def main() -> None:
         export_results(result, st.session_state.settings)
         st.success("Resultados exportados.")
 
-    if presentation_clicked:
-        export_results(result, st.session_state.settings)
-        st.success("Presentacion generada.")
-
     _render_metrics(result.summary_df, result.iterations_df)
 
-    tab1, tab2, tab3, tab4 = st.tabs(["Resultados generales", "Vista de iteraciones", "Analisis", "Presentacion"])
+    tab1, tab2, tab3 = st.tabs(["Resultados generales", "Vista de iteraciones", "Analisis"])
     with tab1:
         _render_model_section(result.base_matrix_df, settings)
         _render_summary_table(result.summary_df)
@@ -294,8 +279,6 @@ def main() -> None:
             file_name="model_parameters.json",
             mime="application/json",
         )
-    with tab4:
-        _render_presentation(Path("outputs/slides/index.html"))
 
 
 if __name__ == "__main__":
