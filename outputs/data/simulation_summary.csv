@@ -1,0 +1,4 @@
+configuracion,promedio_u,mediana_u,minimo_u,maximo_u,desvio_u,percentil_5,percentil_95,frecuencia_x,frecuencia_y,frecuencia_z,porcentaje_x,porcentaje_y,porcentaje_z,utilidad_acumulada_final,peor_caso,mejor_caso
+A,-45.57,-33.0,-93.0,-3.0,33.36177615337811,-93.0,-3.0,191,504,305,19.1,50.4,30.5,-45570.0,-93.0,-3.0
+B,-39.371,-25.0,-88.0,-11.0,30.290607122999035,-88.0,-11.0,202,525,273,20.200000000000003,52.5,27.3,-39371.0,-88.0,-11.0
+C,-32.626,-23.0,-57.0,-20.0,15.964303397987116,-57.0,-20.0,180,521,299,18.0,52.1,29.9,-32626.0,-57.0,-20.0
